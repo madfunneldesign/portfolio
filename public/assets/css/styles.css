@@ -702,6 +702,21 @@ html.lenis body {
   border-color: #ffffff;
   color: var(--hero-ink);
 }
+/* Homepage hero call button: white to start, a black fill rises on hover and the letters roll to white. */
+.hero-actions .cta-solid {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--hero-ink);
+  --roll: #ffffff;
+}
+.hero-actions .cta-solid::before {
+  background: var(--hero-ink);
+}
+.hero-actions .cta-solid:hover,
+.hero-actions .cta-solid:focus-visible {
+  border-color: var(--hero-ink);
+  color: #ffffff;
+}
 /* Outline button: a black fill rises and the letters roll to white. */
 .cta-ghost {
   background: transparent;
@@ -2976,7 +2991,7 @@ html:not(.js) .faq-a p {
   color: rgba(28, 28, 28, 0.78);
 }
 .foot-call {
-  --roll: #ffffff;
+  --roll: #1C1C1C;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2984,8 +2999,8 @@ html:not(.js) .faq-a p {
   max-width: 600px;
   min-height: 72px;
   padding: 0 24px;
-  background: #f1eeea;
-  color: var(--ink);
+  background: #1C1C1C;
+  color: #ffffff;
   font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
@@ -2995,11 +3010,13 @@ html:not(.js) .faq-a p {
   flex: none;
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.foot-call:hover {
-  background: var(--ink);
-  color: #fff;
+.foot-call:hover,
+.foot-call:focus-visible {
+  background: #EFA831;
+  color: #1C1C1C;
 }
-.foot-call:hover svg {
+.foot-call:hover svg,
+.foot-call:focus-visible svg {
   transform: translateX(6px);
 }
 .foot-col h3 {
