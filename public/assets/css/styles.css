@@ -4989,10 +4989,7 @@ html:not(.js) .faq-a p {
   .cs-sec .ab-in > :not(.ab-split) {
     grid-column: 2;
   }
-  .cs-sec .ab-in > .cs-next {
-    grid-column: 1 / -1;
-  }
-  .cs-sec .ab-body {
+    .cs-sec .ab-body {
     grid-column: 2;
     max-width: 46rem;
     padding-top: 0.35em;
@@ -5052,6 +5049,12 @@ html:not(.js) .faq-a p {
 }
 
 /* previous / next */
+.cs-sec > .cs-next {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin-inline: auto;
+}
 .cs-next {
   display: grid;
   gap: 0;
