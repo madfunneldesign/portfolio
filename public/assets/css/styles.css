@@ -3440,6 +3440,10 @@ html:not(.js) .faq-a p {
 .ab-white .ab-body {
   color: rgba(28, 28, 28, 0.76);
 }
+.ab-white .ab-lead,
+.ab-white .ab-strong {
+  color: var(--ink);
+}
 .tool-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4952,6 +4956,85 @@ html:not(.js) .faq-a p {
   .cs-table td {
     padding: 2px 0;
     border: 0;
+  }
+}
+
+/* Case study sections on wide screens: the label and title stay in view on the left while the content (text, priorities,
+   tools, build table) runs down the right, the same as the FAQ on the homepage. Phones keep one column. */
+.cs-sec {
+  overflow: clip; /* "hidden" would stop the title from sticking */
+}
+@media (min-width: 900px) {
+  .cs-sec .ab-in {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 12fr);
+    column-gap: clamp(32px, 5vw, 96px);
+    row-gap: 0;
+    align-items: start;
+  }
+  .cs-sec .ab h2.cs-h2,
+  .cs-sec h2.cs-h2 {
+    font-size: clamp(2rem, 0.9rem + 2.7vw, 4.4rem);
+    overflow-wrap: break-word;
+  }
+  .cs-sec .ab-split {
+    display: contents;
+  }
+  .cs-sec .ab-head {
+    grid-column: 1;
+    grid-row: 1 / span 8;
+    position: sticky;
+    top: clamp(96px, 14svh, 130px);
+  }
+  .cs-sec .ab-in > :not(.ab-split) {
+    grid-column: 2;
+  }
+  .cs-sec .ab-in > .cs-next {
+    grid-column: 1 / -1;
+  }
+  .cs-sec .ab-body {
+    grid-column: 2;
+    max-width: 46rem;
+    padding-top: 0.35em;
+  }
+  .cs-sec .cs-after {
+    max-width: 46rem;
+    margin-left: 0;
+  }
+  /* the three priorities become rows: name on the left, explanation on the right */
+  .cs-sec .cs-points {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: clamp(36px, 4vw, 56px);
+    border-top: 1px solid rgba(28, 28, 28, 0.2);
+  }
+  .cs-sec .cs-points li {
+    padding: clamp(20px, 2.4vw, 30px) 0;
+    border-top: 0;
+    border-bottom: 1px solid rgba(28, 28, 28, 0.2);
+  }
+  .cs-sec .cs-tools {
+    margin-top: clamp(36px, 4vw, 56px);
+  }
+  .cs-sec .cs-table {
+    margin-top: 0;
+  }
+  .cs-sec .cs-tools li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 1200px) {
+  .cs-sec .ab-in {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+@media (min-width: 1100px) {
+  .cs-sec .cs-tools li {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+  .cs-sec .cs-points li {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(20px, 3vw, 44px);
+    align-items: baseline;
   }
 }
 
