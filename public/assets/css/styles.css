@@ -5031,6 +5031,34 @@ html:not(.js) .faq-a p {
   font-size: clamp(2.5rem, 0.8rem + 5.6vw, 6.6rem);
   line-height: 0.98;
 }
+/* Case study closing section: the title and the text sit side by side. They are centred on each other, so a short
+   title no longer leaves a block of empty space above it. */
+.ab-cta.cs-cta h2.cs-cta-h-big {
+  font-size: clamp(2.9rem, 0.8rem + 6.6vw, 8.5rem);
+}
+@media (min-width: 900px) {
+  .cs-cta .ab-in {
+    align-items: center;
+  }
+  .cs-cta .ab-cta-body {
+    padding-bottom: 0;
+  }
+}
+/* Call button: white to start, a black fill rises on hover (same as the homepage). */
+.cs-cta .cta-solid {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--hero-ink);
+  --roll: #ffffff;
+}
+.cs-cta .cta-solid::before {
+  background: var(--hero-ink);
+}
+.cs-cta .cta-solid:hover,
+.cs-cta .cta-solid:focus-visible {
+  border-color: var(--hero-ink);
+  color: #ffffff;
+}
 
 /* =====================================================================
    Loading screen
