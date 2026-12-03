@@ -5130,18 +5130,19 @@ html:not(.js) .faq-a p {
     padding-bottom: 0;
   }
 }
-/* Call button: white to start, a black fill rises on hover (same as the homepage). */
-.cs-cta .cta-solid {
+/* Call button in every closing amber section (Services, About, FAQ, Projects, Privacy, Terms, case studies):
+   white to start, a black fill rises on hover (same as the homepage). */
+.ab-cta .cta-solid {
   background: #ffffff;
   border-color: #ffffff;
   color: var(--hero-ink);
   --roll: #ffffff;
 }
-.cs-cta .cta-solid::before {
+.ab-cta .cta-solid::before {
   background: var(--hero-ink);
 }
-.cs-cta .cta-solid:hover,
-.cs-cta .cta-solid:focus-visible {
+.ab-cta .cta-solid:hover,
+.ab-cta .cta-solid:focus-visible {
   border-color: var(--hero-ink);
   color: #ffffff;
 }
